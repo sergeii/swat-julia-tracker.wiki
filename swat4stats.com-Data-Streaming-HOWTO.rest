@@ -1,0 +1,41 @@
+* Install the latest version of the `swat-julia-tracker <https://github.com/sergeii/swat-julia-tracker/releases>`_ package by copying the 4 .u files from a tar archive into your server's System directory
+  ::
+
+    Utils.u
+    HTTP.u
+    Julia.u
+    JuliaTracker.u
+
+* Make sure your swat4dedicatedserver.ini file looks similar
+  ::
+
+    [Engine.GameEngine]
+    EnableDevTools=False
+    InitialMenuClass=SwatGui.SwatMainMenu
+    HUDMenuClass=SwatGui.HUDPage
+    CacheSizeMegs=32
+    UseSound=True
+    ServerActors=AMMod.AMGameMod
+    ...
+    ServerActors=Utils.Package
+    ServerActors=HTTP.Package
+    ServerActors=Julia.Core
+    ServerActors=JuliaTracker.Extension
+
+    [Julia.Core]
+    Enabled=True
+
+    [JuliaTracker.Extension]
+    Enabled=True
+    URL=http://swat4stats.com/stream/
+    Key=STRONG_PASSPHRASE
+    Attempts=5
+    Feedback=True
+    Compatible=False
+
+* | Replace `STRONG_PASSPHRASE` with a really strong passphrase and keep it secret.
+  | For instance `rOKlHco9ftTpFXRS` is considered a fairly strong passphrase. You should use similar.
+  | Please note the key must be unique to this particular server. If you are planning to connect two or more servers, please use different keys.
+
+* | Send me the server **ip:port** and the assotiated **Key** passphrase.
+  | Use either e-mail (kh.sergei@gmail.com) or xfire (mytserge) to contact me.
