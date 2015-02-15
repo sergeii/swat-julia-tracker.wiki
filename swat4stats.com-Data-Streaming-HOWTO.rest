@@ -40,7 +40,7 @@ This plain and simple guide will help you to get your server connected to `swat4
         Feedback=True
         Compatible=False
 
-4. Start the server and finish a round.
+2. Start the server and finish a round.
 
    If you manage to find the finished round at the `game report <http://swat4stats.com/games/history/>`_ page, then the server has been successfully connected.
 
