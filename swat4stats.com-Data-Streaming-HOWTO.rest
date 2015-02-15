@@ -1,41 +1,6 @@
 This plain and simple guide will help you to get your server connected to `swat4stats.com <http://swat4stats.com/>`_ the SWAT 4 Stats Tracker.
 
-1. Make sure your server is tracked by `gametracker.com <http://www.gametracker.com/search/swat4/>`_.
-
-   .. image:: https://raw.githubusercontent.com/sergeii/swat4stats.com/master/docs/screenshots/stream_gt1.png
-
-   If it's not tracked by gametracker then you have to add it `manually <http://www.gametracker.com/servers/>`_ to the gametracker server list (you have to be a registered user).
-
-   .. image:: https://raw.githubusercontent.com/sergeii/swat4stats.com/master/docs/screenshots/stream_gt2.png
-
-   If gametracker refuses to add the server stating it could not scan it, then please make sure you have installed `this mod <http://github.com/sergeii/swat-gs2>`_ and supplied the gametracker form a valid port value. 
-
-     By default the GS2 mod listens on a +2 port (for a 10480 server the query port would be 10482) unless you set it explicitly with the Port property.
-
-2. Make sure your server is picked up by `the stats tracker <http://swat4stats.com/servers/>`_.
-
-     It usually takes up to an hour for the stats tracker to pick up a new gametracker tracked server.
-
-   In case the server has not be picked by the stats tracker for quite a long time, you have to make sure the server listens to Gamespy Protocol 1 queries on a +1 port. For a 10480 server the GS1 port would be 10481, like so::
-
-         [AMMod.AMServerQuery]
-         ServerQueryListenPort=10481
-         TestAllStats=False
-
-   or if using the `swat-gs1 <https://github.com/sergeii/swat-gs1>`_ mod (the preferred way)::
-
-         [AMMod.AMServerQuery]
-         ServerQueryListenPort=0
-         TestAllStats=False
-
-         [GS1.Listener]
-         Enabled=True
-
-   Please note that ``AMMod.AMServerQuery`` is prone to errors as it does not comply with the `standard <http://int64.org/docs/gamestat-protocols/gamespy.html>`_. Populated servers (10+ players) have a chance to appear offline to `swat4stats.com <http://swat4stats.com/>`_ because ``AMServerQuery`` does incorrectly split packets of data.
-
-   Using `swat-gs1 <https://github.com/sergeii/swat-gs1>`_ as a replacement to ``AMServerQuery`` is highly encouraged.
-
-3. When both `gametracker <http://www.gametracker.com/search/swat4/>`_ and `swat4stats.com <http://swat4stats.com/servers/>`_ start displaying the server, you have to install the `swat-julia-tracker <https://github.com/sergeii/swat-julia-tracker>`_ package:
+1. Install the `swat-julia-tracker <https://github.com/sergeii/swat-julia-tracker>`_ package:
 
    a. Pick the `latest <https://github.com/sergeii/swat-julia-tracker/releases>`_ package version.
 
